@@ -15,7 +15,10 @@ def mark_done(db, task_id):
     cursor = db.execute("UPDATE tasks SET done = 1 WHERE id = ?", (task_id,))
     db.commit()
     return cursor.rowcount > 0   # True if a task was actually changed
-
+def delete(db, task_id):
+    cursor= db.execute("DELETE FROM tasks WHERE id = ?",(task_id,))
+    db.commit()
+    return cursor.rowcount > 0   # True if a task was actually changed
 
 def main():
     db = sqlite3.connect("tasks.db")
@@ -28,7 +31,7 @@ def main():
     """)
 
     while True:
-        choice = input("\n1) Add  2) List  3) Mark done  4) Quit: ")
+        choice = input("\n1) Add  2) List  3) Mark done  4) Quit  5) Delete: ")
 
         if choice == "1":
             title = input("Task: ").strip()
@@ -48,6 +51,14 @@ def main():
                 print("No such task.")
         elif choice == "4":
             break
+        elif choice == "5":
+            try:
+                task_id = int(input("Task number: "))
+            except ValueError:
+                print("Please enter a number.")
+                continue
+            if not delete(db, task_id):
+                print("No such task.")
         else:
             print("Invalid option.")
 

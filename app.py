@@ -1,16 +1,33 @@
+from flask import Flask, jsonify, render_template, request, redirect, url_for
 import sqlite3
-from flask import Flask, jsonify
 
 app = Flask(__name__)
+app.config["DB_PATH"] = "tasks.db"
 
 
 def get_db():
-    return sqlite3.connect("tasks.db")
+    conn = sqlite3.connect(app.config["DB_PATH"])
+    conn.row_factory = sqlite3.Row
+    return conn
 
 
 @app.route("/")
-def home():
-    return "Hello, task manager!"
+def index():
+    conn = get_db()
+    tasks = conn.execute("SELECT id, title, done FROM tasks").fetchall()
+    conn.close()
+    return render_template("index.html", tasks=tasks)
+
+
+@app.route("/add", methods=["POST"])
+def add():
+    title = request.form["title"].strip()
+    if title:
+        conn = get_db()
+        conn.execute("INSERT INTO tasks (title, done) VALUES (?, 0)", (title,))
+        conn.commit()
+        conn.close()
+    return redirect(url_for("index"))
 
 
 @app.route("/tasks")

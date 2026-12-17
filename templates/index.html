@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Task manager</title>
+</head>
+<body>
+  <h1>Task manager</h1>
+
+  <form method="post" action="/add">
+    <input type="text" name="title" placeholder="New task" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <ul>
+    {% for task in tasks %}
+      <li>{{ task["title"] }}{% if task["done"] %} (done){% endif %}</li>
+    {% else %}
+      <li>No tasks yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

@@ -28,7 +28,13 @@ def add():
         conn.commit()
         conn.close()
     return redirect(url_for("index"))
-
+@app.route("/done/<int:task_id>", methods=["POST"])
+def done(task_id):
+    conn = get_db()
+    conn.execute("UPDATE tasks SET done = 1 WHERE id = ?", (task_id,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index"))
 
 @app.route("/tasks")
 def tasks():

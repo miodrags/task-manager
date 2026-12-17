@@ -14,9 +14,19 @@
 
   <ul>
     {% for task in tasks %}
-      <li>{{ task["title"] }}{% if task["done"] %} (done){% endif %}</li>
-    {% else %}
-      <li>No tasks yet.</li>
+    <li>
+      {{ task["title"] }}
+      {% if task["done"] %}
+        (done)
+      {% else %}
+        <form method="post" action="/done/{{ task['id'] }}" style="display:inline">
+          <button type="submit">Done</button>
+        </form>
+      {% endif %}
+    </li>
+  {% else %}
+    <li>No tasks yet.</li>
+
     {% endfor %}
   </ul>
 </body>
